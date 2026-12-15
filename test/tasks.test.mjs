@@ -170,3 +170,13 @@ test('a to-do written again while still open returns the existing task instead o
   await tools.task_update.execute({ id: first.task.id, status: 'done' }, exec);
   assert.equal((await tools.task_create.execute({ title: '交 PhD 申请材料' }, exec)).created, true, 'a finished task can be written down again');
 });
+
+test('clearing a field removes it, so the result is plain JSON (DSH 0.3 rejects undefined values)', async () => {
+  const { tools } = setup();
+  const { task } = await tools.task_create.execute({ title: '交材料', mail_id: MAIL }, exec);
+  await tools.task_update.execute({ id: task.id, waiting_on: '导师签字' }, exec);
+  const cleared = await tools.task_update.execute({ id: task.id, waiting_on: '' }, exec);
+  assert.equal('waiting_on' in cleared.task, false);
+  const hasUndefined = value => value === undefined || (value && typeof value === 'object' && Object.values(value).some(hasUndefined));
+  assert.equal(hasUndefined(cleared), false);
+});

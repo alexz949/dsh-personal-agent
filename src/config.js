@@ -15,7 +15,8 @@ export const DEFAULTS = Object.freeze({
   // BibTeX file that bib_add appends to; bib_add is not offered until one is set.
   bibLibrary: undefined,
   // The model for ask_computer's screen work (and its provider route, default openai), e.g.
-  // gpt-6.1-terra; read by the preset's !!js expression. Unset keeps DSH's default model.
+  // deepseek-flash on deepseek-account; read by the preset's !!js expression when DSH starts. Unset,
+  // the child inherits the parent conversation's model.
   computerModel: undefined,
   computerProvider: undefined,
   // The assistant's folder (today.md, journal/, AGENTS.md) for the MCP server used by Codex and Claude

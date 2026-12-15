@@ -702,7 +702,7 @@ exports.apply = function apply(ctx) {
         id: TODAY_TAB_ID,
         kind: TODAY_KIND,
         title: () => '今日',
-        guide: [{ id: 'today', title: '今日', description: '今日要点、对话和最近替你做的事' }],
+        guide: [{ id: 'today', order: 40, title: () => '今日', description: () => '今日要点、对话和最近替你做的事' }],
       });
     } catch (reason) { console.error('personal-agent: 今日 tab not registered', reason); return undefined; }
   }, 'personal-agent: today tab type');

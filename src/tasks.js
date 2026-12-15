@@ -71,7 +71,7 @@ export function findTask(tasks, id) {
 /** What the model sees: the task without bulky history, plus a few derived flags. */
 export function taskView(task) {
   const { history = [], ...rest } = task;
-  return { ...rest, status_label: LABEL[task.status], last_change: history.at(-1) ?? null };
+  return { ...rest, status_label: LABEL[task.status] ?? String(task.status ?? ''), last_change: history.at(-1) ?? null };
 }
 
 /** Two due values name the same time: equal days, or equal instants whatever the offset. */
@@ -236,7 +236,11 @@ export function taskTools({ store, run = runHelper, todoList, now = () => new Da
         let reminder;
         if (text(args.title)) { task.title = text(args.title); what.push('改了标题'); }
         if (due) { task.due = due; what.push(`截止 ${due}`); }
-        for (const field of ['next', 'done_when', 'waiting_on']) if (args[field] !== undefined) task[field] = text(args[field]) ?? undefined;
+        for (const field of ['next', 'done_when', 'waiting_on']) {
+          if (args[field] === undefined) continue;
+          const value = text(args[field]);
+          if (value === undefined) delete task[field]; else task[field] = value;
+        }
         if (text(args.draft_subject)) {
           task.links = { ...task.links, draft: { subject: text(args.draft_subject), saved_at: at } };
           task.draft_state = 'saved';

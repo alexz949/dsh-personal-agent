@@ -66,6 +66,10 @@ test('built client registers the overview panel, its sidebar entry, the 今日 t
   });
   assert.equal(types[0].kind, 'personal-today');
   assert.equal(types[0].title(), '今日');
+  // DSH 0.3's guide page calls title/description and sorts by order.
+  assert.equal(typeof types[0].guide[0].order, 'number');
+  assert.equal(types[0].guide[0].title(), '今日');
+  assert.equal(typeof types[0].guide[0].description(), 'string');
   assert.deepEqual(entries.map(entry => entry.name), ['sidebar.right.pane.tab', 'shell.overlay', 'shell.overlay', 'main', 'sidebar.panellist']);
   assert.deepEqual(entries.filter(entry => entry.name === 'shell.overlay').map(entry => entry.id), ['personal-agent-sticky', 'personal-agent-splash']);
   assert.equal(entries[0].key, types[0].id);

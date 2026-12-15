@@ -30,8 +30,8 @@ over from DSH, what does not, and where Codex's own features replace ours.
 | DSH plugin piece | Codex instead |
 |---|---|
 | Playwright MCP, Chrome for Testing, `browser_login`, cookie keeping | Codex's built-in browser (`browser_use`, `in_app_browser`) |
-| `ask_computer` on DSH's experimental Computer Use | Codex's built-in computer use (`computer_use`), with a stronger vision model |
-| `dsh-tool-office` (Word / PowerPoint / Excel) | the bundled Codex plugins `documents`, `presentations`, `spreadsheets`, `pdf` |
+| `ask_computer` on DSH's Computer use | Codex's built-in computer use (`computer_use`), with a stronger vision model |
+| `dsh-tool-document` (Word / PowerPoint / Excel) | the bundled Codex plugins `documents`, `presentations`, `spreadsheets`, `pdf` |
 | DSH sandbox for shell commands | Codex's sandbox and approval modes |
 | DSH schedules for 8:00 / 22:00 reports | Codex automations (`in_app_local_automation`) running `$personal-agent` with 做早间检查 / 写今日小结 |
 

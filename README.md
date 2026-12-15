@@ -66,7 +66,7 @@ The same assistant also installs as a Codex plugin, sharing its tasks, 今日 no
 ## Requirements
 
 - macOS 14 or later.
-- DeepSeek Harness desktop `0.2.2-rc.3` or a later `0.2.x`.
+- DeepSeek Harness desktop `0.3.0-rc.2` or a later `0.3.x`.
 - To build from source: Node.js 20+ and the Xcode command line tools (`xcode-select --install`) for the Swift helper.
 
 ## Install
@@ -128,7 +128,7 @@ Optional, in `~/.dsh/personal-agent/config.json`. You can override the path with
 }
 ```
 
-`bib_add` is offered only when `bibLibrary` is set. `computerModel` (with `computerProvider`, default `openai`) picks the model `ask_computer`'s child uses for screen work, so a stronger vision model can drive the screen while Personal Agent keeps its own; the model must exist on that provider route in your DSH profile (for OpenAI, the `@deepseek-ai/dsh-llm-pi-ai` row), with its API key set in DSH. Leave it out to use DSH's default model. Restart DSH after changing it.
+`bib_add` is offered only when `bibLibrary` is set. `computerModel` (with `computerProvider`, default `openai`) picks the model `ask_computer`'s child uses for screen work, so a stronger vision model can drive the screen while Personal Agent keeps its own; the model must exist on that provider route in your DSH profile (for OpenAI, the `@deepseek-ai/dsh-llm-pi-ai` row), with its API key set in DSH. To use DeepSeek-V4.1-Flash, set `computerModel` to `deepseek-flash` and `computerProvider` to `deepseek-account`. Leave it out and the child inherits the parent conversation's model. Restart DSH after changing it.
 
 ### Browser automation (optional)
 
@@ -179,7 +179,7 @@ To read pages the assistant links to without leaving DSH, set DSH's chat link pr
 | `arxiv_search` | search arXiv | no |
 | `secret_list`, `secret_save`, `secret_get`, `secret_delete` | the password book: passwords, card and ID numbers you ask it to keep, in the macOS login keychain (service `io.github.alexz949.personal-agent`, visible in Keychain Access). Listing shows sites and usernames only | **yes** to save, use or delete, every time |
 | `sensitive_confirm` | the card the assistant must get before typing a password, verification code, card or ID number, showing or saving a credential, or reading a site's cookies or storage; names what and where, never the value, and one yes covers one action | **yes** (that is its job) |
-| `ask_computer` | hands screen work (reading a WeChat or QQ window, say) to a child on DSH's built-in `ptc` preset, which drives Mac apps through DSH's experimental Computer Use. Needs **Computer use** switched on under Plugins → More and macOS permissions for DSH Computer Use. The assistant asks you first, tells the child to read only (no typing, sending, paying or deleting), and shows what it found before recording anything | yes (in chat), plus DSH's own per-app consent |
+| `ask_computer` | hands screen work (reading a WeChat or QQ window, say) to a child on DSH's built-in `ptc` preset, which drives Mac apps through DSH's Computer use. Needs **Computer use** switched on under Plugins → Built-in plugin settings and macOS permissions for DSH Computer Use. The child uses the conversation's app approvals; an app not yet approved is approved once from the main conversation. The assistant asks you first, tells the child to read only (no typing, sending, paying or deleting), and shows what it found before recording anything | yes (in chat), plus DSH's own per-app consent |
 | `notify` | macOS notification banner | no |
 | `browser_login` | open the assistant browser's profile in a visible Chrome window for signing in | no |
 | `browser_save_output` | copy a browser screenshot into the workspace's `files/` so it shows inline in the chat | no |
