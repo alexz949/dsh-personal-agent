@@ -1,6 +1,6 @@
 {
   "name": "personal-agent",
-  "version": "0.21.7",
+  "version": "0.22.0",
   "description": "A personal assistant for macOS in Codex: Apple Calendar, Reminders, Notes and Mail (reads mail, saves drafts, never sends), tasks the user asks it to remember, a 今日 note, a weekly journal, morning and evening checks, and six personalities. Shares its data with the DSH Personal Agent plugin.",
   "author": {
     "name": "alexz949"

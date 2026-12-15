@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.22.0
+
+Needs DeepSeek Harness 0.3.0-rc.2 or a later 0.3.x; 0.21.7 is the last release for DSH 0.2.
 
 - Less preachy: the six personalities are rewritten so none of them lectures the user about habits, time or health, and 傲娇 is a grumbling-but-helpful partner rather than a condescending one. The shared rules now say to treat the user as an adult, give no unasked advice, and state facts plainly for the user to decide on (a suspicious email gets its red flags listed, not a warning). The browser-login steps are shorter. Same changes in the Codex skill.
 
